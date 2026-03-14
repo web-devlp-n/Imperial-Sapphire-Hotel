@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial Sapphire Hotel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+/* DARK MODE */
+
+body{
+background:#332012;
+color:white;
+transition:.4s;
+}
+
+/* LIGHT MODE */
+
+body.light{
+background:#FFD3AC;
+color:black;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+background:#332012;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+body.light nav{
+background:#CCBEB1;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:white;
+}
+
+body.light .logo{
+color:black;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav li{
+cursor:pointer;
+font-weight:600;
+}
+
+.menu-btn{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+/* SECTIONS */
+
+section{
+display:none;
+padding:80px 25px;
+min-height:90vh;
+animation:fade .4s;
+}
+
+section.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1}
+}
+
+/* HERO */
+
+.hero{
+height:70vh;
+background:url("https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+border-radius:15px;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:rgba(0,0,0,.55);
+border-radius:15px;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:46px;
+color:white;
+}
+
+.hero p{
+margin-top:10px;
+color:white;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+/* CARDS */
+
+.card{
+background:#664C36;
+color:white;
+padding:20px;
+border-radius:12px;
+transition:.3s;
+}
+
+body.light .card{
+background:#CCBEB1;
+color:black;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+/* FOOD IMAGES */
+
+.food-gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* MENU */
+
+.menu{
+max-width:600px;
+margin-top:30px;
+}
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid white;
+}
+
+body.light .menu-item{
+border-bottom:1px solid black;
+}
+
+/* CONTACT */
+
+.contact{
+line-height:2;
+font-size:18px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:15px;
+background:#332012;
+color:white;
+}
+
+body.light footer{
+background:#CCBEB1;
+color:black;
+}
+
+/* THEME BUTTON */
+
+.theme-btn{
+background:#664C36;
+color:white;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+body.light .theme-btn{
+background:#664C36;
+color:white;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav ul{
+display:none;
+flex-direction:column;
+position:absolute;
+top:60px;
+right:0;
+background:#332012;
+width:200px;
+padding:20px;
+}
+
+body.light nav ul{
+background:#CCBEB1;
+}
+
+.menu-btn{
+display:block;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">Imperial Sapphire Hotel</div>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<ul id="menu">
+
+<li onclick="openPage('home')">Home</li>
+<li onclick="openPage('hotel')">Hotel</li>
+<li onclick="openPage('rooms')">Rooms</li>
+<li onclick="openPage('food')">Food</li>
+<li onclick="openPage('contact')">Contact</li>
+<li class="theme-btn" onclick="toggleTheme()">Theme</li>
+
+</ul>
+
+</nav>
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>Imperial Sapphire Hotel</h1>
+<p>Luxury Rooms • Premium Dining • Royal Hospitality</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOTEL -->
+
+<section id="hotel">
+
+<h2>About Our Hotel</h2>
+
+<p style="max-width:700px;margin-top:15px;line-height:1.7">
+
+Imperial Sapphire Hotel offers premium hospitality with luxury rooms,
+authentic Indian cuisine, refreshing juices, traditional thali meals
+and delightful desserts. Our hotel is designed to provide comfort,
+style and unforgettable dining experiences for every guest.
+
+</p>
+
+</section>
+
+<!-- ROOMS -->
+
+<section id="rooms">
+
+<h2>Our Rooms</h2>
+
+<div style="max-width:600px;margin:auto">
+
+<img id="roomSlide"
+src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg"
+style="width:100%;border-radius:10px">
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Standard Room</h3>
+<p>₹1200 / night</p>
+</div>
+
+<div class="card">
+<h3>Deluxe Room</h3>
+<p>₹2500 / night</p>
+</div>
+
+<div class="card">
+<h3>Family Room</h3>
+<p>₹3500 / night</p>
+</div>
+
+<div class="card">
+<h3>Luxury Suite</h3>
+<p>₹5000 / night</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOD -->
+
+<section id="food">
+
+<h2>Food Gallery</h2>
+
+<div class="grid food-gallery">
+
+<img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg">
+<img src="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg">
+<img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg">
+<img src="https://images.pexels.com/photos/1435907/pexels-photo-1435907.jpeg">
+
+</div>
+
+<div class="menu">
+
+<h3 style="margin-top:25px">Menu</h3>
+
+<div class="menu-item"><span>Chicken Biryani</span><span>₹250</span></div>
+<div class="menu-item"><span>Paneer Butter Masala</span><span>₹220</span></div>
+<div class="menu-item"><span>Veg Thali</span><span>₹180</span></div>
+<div class="menu-item"><span>Mango Juice</span><span>₹80</span></div>
+<div class="menu-item"><span>Chocolate Dessert</span><span>₹120</span></div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2>Contact Us</h2>
+
+<div class="contact">
+
+<p>📍 Imperial Sapphire Hotel</p>
+<p>📞 +91 9876543210</p>
+<p>📧 imperialhotel@gmail.com</p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Imperial Sapphire Hotel
+</footer>
+
+<script>
+
+/* PAGE SWITCH */
+
+function openPage(page){
+
+document.querySelectorAll("section").forEach(sec=>{
+sec.classList.remove("active")
+})
+
+document.getElementById(page).classList.add("active")
+
+document.getElementById("menu").style.display="none"
+
+window.scrollTo(0,0)
+
+}
+
+/* MENU */
+
+function toggleMenu(){
+
+let menu=document.getElementById("menu")
+
+if(menu.style.display==="flex"){
+menu.style.display="none"
+}else{
+menu.style.display="flex"
+}
+
+}
+
+/* THEME */
+
+function toggleTheme(){
+
+document.body.classList.toggle("light")
+
+if(document.body.classList.contains("light")){
+localStorage.setItem("theme","light")
+}else{
+localStorage.setItem("theme","dark")
+}
+
+document.getElementById("menu").style.display="none"
+
+}
+
+/* LOAD THEME */
+
+window.onload=function(){
+
+let theme=localStorage.getItem("theme")
+
+if(theme==="light"){
+document.body.classList.add("light")
+}
+
+}
+
+/* ROOM SLIDER */
+
+let rooms=[
+"https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg",
+"https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg",
+"https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg"
+]
+
+let index=0
+
+setInterval(()=>{
+
+index=(index+1)%rooms.length
+
+document.getElementById("roomSlide").src=rooms[index]
+
+},3000)
+
+</script>
+
+</body>
+</html>
